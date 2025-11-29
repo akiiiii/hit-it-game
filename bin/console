@@ -1,0 +1,16 @@
+#!/usr/bin/env php
+<?php
+
+require_once __DIR__ . '/../vendor/autoload.php';
+
+use Symfony\Component\Console\Application;
+
+// Load Doctrine EntityManager
+$entityManager = require __DIR__ . '/../config/bootstrap.php';
+
+$application = new Application('Hit It Game', '1.0.0');
+
+// Register commands
+$application->addCommand(new App\Command\SetupDatabaseCommand($entityManager));
+
+$application->run();

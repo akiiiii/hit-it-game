@@ -1,0 +1,26 @@
+parameters:
+    kernel.project_dir: '%env(resolve:PROJECT_DIR)%'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    # Make services in src/ available
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+
+    # Controllers as public services
+    App\Controller\:
+        resource: '../src/Controller/'
+        public: true
+        tags: ['controller.service_arguments']
+
+    # Commands
+    App\Command\:
+        resource: '../src/Command/'
+        tags: ['console.command']
